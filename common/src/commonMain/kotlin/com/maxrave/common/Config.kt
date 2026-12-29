@@ -10,14 +10,12 @@ import kotlinx.datetime.Month
 
 object Config {
     /**
-     * Anything else is our APK renamed and re-signed by someone. The last one is the vivo build
-     * (vivoAndroidApp): vivo's Origin Island only follows packages on vivo's own list.
+     * Allowed release application IDs for Songs of India. Anything else is treated as an unofficial
+     * repackaged copy by `SharedViewModel.checkOfficialBuild` (only invoked for non-debug builds).
      */
     val OFFICIAL_PACKAGE_NAMES =
         setOf(
-            "com.maxrave.simpmusic",
-            "com.maxrave.simpmusic.dev",
-            "com.spotify.music",
+            "com.songsofindia.app",
         )
 
     const val SPOTIFY_LOG_IN_URL: String = "https://accounts.spotify.com/en/login"

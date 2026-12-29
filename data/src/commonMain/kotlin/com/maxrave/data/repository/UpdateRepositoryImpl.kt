@@ -43,10 +43,8 @@ internal class UpdateRepositoryImpl(
                                 tagName = latestVersion.versionName,
                                 releaseTime = null,
                                 body =
-                                    $$"""
-                                    ### Update via F-Droid, changelogs: 
-                                    - https://github.com/maxrave-dev/SimpMusic/blob/dev/fastlane/metadata/android/en-US/changelogs/$${latestVersion.versionCode}.txt
-                                    """.trimIndent(),
+                                    // TODO(SongsOfIndia): Set official changelog URL when Songs of India repository is published.
+                                    "### Update via F-Droid (version ${latestVersion.versionName})",
                             ),
                         ),
                     )

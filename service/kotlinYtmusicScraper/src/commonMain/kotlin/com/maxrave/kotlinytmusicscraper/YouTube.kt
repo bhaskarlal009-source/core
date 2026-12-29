@@ -911,20 +911,29 @@ class YouTube {
 
     suspend fun checkForGithubReleaseUpdate(): Result<GithubResponse> =
         runCatching {
+            check(Ytmusic.GITHUB_RELEASE_UPDATE_URL.isNotBlank()) {
+                "Songs of India GitHub release update URL is not configured."
+            }
             ytMusic.checkForGithubReleaseUpdate().body<GithubResponse>()
         }
 
     suspend fun checkForFdroidUpdate(): Result<FdroidResponse> =
         runCatching {
+            check(Ytmusic.FDROID_UPDATE_URL.isNotBlank()) {
+                "Songs of India F-Droid update URL is not configured."
+            }
             ytMusic.checkForFdroidUpdate().body<FdroidResponse>()
         }
 
     /**
-     * SHA-256 of our release signing certificates: F-Droid ships the APK we sign, so it pins our keys.
+     * SHA-256 of official release signing certificates from F-Droid metadata when configured.
      * The field is either one inline value or a YAML list (`- <hex>` per line), e.g. after a key rotation.
      */
     suspend fun getFdroidSigningKeys(): Result<List<String>> =
         runCatching {
+            check(Ytmusic.FDROID_METADATA_URL.isNotBlank()) {
+                "Songs of India F-Droid metadata URL is not configured."
+            }
             val metadata = ytMusic.fdroidMetadata().bodyAsText()
             val field = checkNotNull(Regex("""AllowedAPKSigningKeys:((?:\s*-?\s*[0-9a-f]{64})+)""").find(metadata)).groupValues[1]
             Regex("[0-9a-f]{64}").findAll(field).map { it.value }.toList()

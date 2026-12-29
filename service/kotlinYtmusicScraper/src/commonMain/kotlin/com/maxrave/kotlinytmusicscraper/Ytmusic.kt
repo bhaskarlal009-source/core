@@ -719,19 +719,17 @@ class Ytmusic {
         }
 
     suspend fun checkForGithubReleaseUpdate() =
-        httpClient.get("https://api.github.com/repos/maxrave-dev/SimpMusic/releases/latest") {
+        httpClient.get(GITHUB_RELEASE_UPDATE_URL) {
             contentType(ContentType.Application.Json)
         }
 
     suspend fun checkForFdroidUpdate() =
-        httpClient.get("https://f-droid.org/api/v1/packages/com.maxrave.simpmusic") {
+        httpClient.get(FDROID_UPDATE_URL) {
             contentType(ContentType.Application.Json)
         }
 
     suspend fun fdroidMetadata() =
-        httpClient.get(
-            "https://raw.githubusercontent.com/f-droid/fdroiddata/master/metadata/com.maxrave.simpmusic.yml",
-        )
+        httpClient.get(FDROID_METADATA_URL)
 
     suspend fun playlist(playlistId: String) =
         httpClient.post("browse") {
@@ -1453,6 +1451,15 @@ class Ytmusic {
         // Read by dev builds only, so a banner can be tried out without any real user seeing it.
         const val REMOTE_CONFIG_DEV_URL =
             "https://raw.githubusercontent.com/maxrave-dev/simpmusic-files/refs/heads/main/remote-config-dev.json"
+
+        // TODO(SongsOfIndia): Set official Songs of India GitHub Releases API URL when published.
+        const val GITHUB_RELEASE_UPDATE_URL = ""
+
+        // TODO(SongsOfIndia): Set official F-Droid package API URL if distributed on F-Droid.
+        const val FDROID_UPDATE_URL = ""
+
+        // TODO(SongsOfIndia): Set official F-Droid metadata URL if distributed on F-Droid.
+        const val FDROID_METADATA_URL = ""
     }
 }
 
